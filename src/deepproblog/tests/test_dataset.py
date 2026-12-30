@@ -1,5 +1,7 @@
 import copy
 
+import pytest
+
 from deepproblog.dataset import (
     DataLoader,
     QueryDataset,
@@ -133,3 +135,10 @@ def test_dataloader():
     loader = DataLoader(dataset, 2, False)
     one_epoch = list(loader)
     assert one_epoch[0] + one_epoch[1] == dataset.queries
+
+
+def test_dataloader_invalid_batch_size():
+    dataset = QueryDataset([Query(parse("a(2,3,5)."))])
+    for batch_size in (0, -1):
+        with pytest.raises(ValueError):
+            DataLoader(dataset, batch_size)
