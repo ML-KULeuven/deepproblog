@@ -103,6 +103,8 @@ class DataLoader(object):
         :param shuffle: If true, the queries are shuffled, otherwise, they returned in order.
         :param seed: Seed for random shuffle.
         """
+        if batch_size < 1:
+            raise ValueError(f"batch_size must be at least 1, got {batch_size}")
         self.dataset = dataset.to_queries()
         self.batch_size = batch_size
         self.length = len(self.dataset)
